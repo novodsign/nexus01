@@ -1,0 +1,100 @@
+.star-border-container {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* Thin static border */
+}
+
+.star-border-container:hover {
+    --star-color: #CD7F32;
+    border-color: rgba(205, 127, 50, 0.5);
+    /* Bronze/Yellow tint */
+}
+
+.star-border-container:active {
+    --star-color: #CD7F32;
+    border-color: rgba(205, 127, 50, 0.5);
+}
+
+.star-border-container:hover .border-gradient-bottom,
+.star-border-container:hover .border-gradient-top {
+    animation-duration: 2s !important;
+    opacity: 1;
+}
+
+.star-border-container:active .border-gradient-bottom,
+.star-border-container:active .border-gradient-top {
+    animation-duration: 1s !important;
+    opacity: 1;
+}
+
+.border-gradient-bottom {
+    position: absolute;
+    width: 300%;
+    height: 50%;
+    opacity: 0.7;
+    /* Slightly reduced from 1 to allow soft edges */
+    bottom: -12px;
+    right: -250%;
+    border-radius: 50%;
+    animation: star-movement-bottom linear infinite alternate;
+    animation-duration: var(--anim-duration, 4s);
+    z-index: 0;
+    background: radial-gradient(circle, var(--star-color, white), transparent 10%);
+    /* Sharper gradient for "thin to dense to thin" look */
+    transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+.border-gradient-top {
+    position: absolute;
+    opacity: 0.7;
+    /* Slightly reduced from 1 to allow soft edges */
+    width: 300%;
+    height: 50%;
+    top: -12px;
+    left: -250%;
+    border-radius: 50%;
+    animation: star-movement-top linear infinite alternate;
+    animation-duration: var(--anim-duration, 4s);
+    z-index: 0;
+    background: radial-gradient(circle, var(--star-color, white), transparent 10%);
+    /* Sharper gradient */
+    transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+.inner-content {
+    position: relative;
+    z-index: 1;
+    background: black;
+    width: calc(100% - 3px);
+    height: calc(100% - 3px);
+    margin: 1.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes star-movement-bottom {
+    0% {
+        transform: translate(0%, 0%);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-100%, 0%);
+        opacity: 0;
+    }
+}
+
+@keyframes star-movement-top {
+    0% {
+        transform: translate(0%, 0%);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(100%, 0%);
+        opacity: 0;
+    }
+}
